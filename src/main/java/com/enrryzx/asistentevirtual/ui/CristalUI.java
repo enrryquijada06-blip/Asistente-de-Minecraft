@@ -125,4 +125,4 @@ public final class CristalUI {
             c.drawText(tr, texto, x + (w - tw) / 2, y + (h - 8) / 2, color, false);
         }
     }
-                       }
+        }
