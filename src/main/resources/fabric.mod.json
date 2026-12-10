@@ -1,1 +1,19 @@
-
+{
+  "schemaVersion": 1,
+  "id": "asistente_virtual",
+  "version": "1.0.0",
+  "name": "Asistente Virtual",
+  "description": "Asistente virtual dentro de Minecraft.",
+  "authors": ["Enrryzx"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.enrryzx.asistentevirtual.AsistenteVirtualMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "java": ">=21"
+  }
+}
