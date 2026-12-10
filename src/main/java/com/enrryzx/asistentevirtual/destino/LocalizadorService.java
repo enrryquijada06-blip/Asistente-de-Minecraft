@@ -120,7 +120,7 @@ public final class LocalizadorService {
         List<RegistryEntry<Structure>> entradas = new ArrayList<>();
         for (String id : entrada.ids()) {
             RegistryKey<Structure> clave = RegistryKey.of(RegistryKeys.STRUCTURE, Identifier.of("minecraft", id));
-            registro.getOptional(clave).ifPresent(r -> entradas.add(r));
+            registro.getOptional(clave).ifPresent(entradas::add);
         }
         if (entradas.isEmpty()) {
             return fallo("Esta estructura no existe en esta versi\u00f3n.");
@@ -138,9 +138,11 @@ public final class LocalizadorService {
 
     private static Resultado localizarBioma(ServerWorld mundo, CatalogoExploracion.Entrada entrada,
                                             BlockPos origen, String dimension) {
-        RegistryKey<Biome> clave = RegistryKey.of(RegistryKeys.BIOME, Identifier.of("minecraft", entrada.ids().get(0)));
+        Identifier idBioma = Identifier.of("minecraft", entrada.ids().get(0));
+        RegistryKey<Biome> clave = RegistryKey.of(RegistryKeys.BIOME, idBioma);
         Pair<BlockPos, RegistryEntry<Biome>> par = mundo.locateBiome(
-                entry -> entry.matchesKey(clave), origen, RADIO_BIOMA, 32, 64);
+                entry -> entry.matchesId(idBioma) || entry.getKey().map(k -> k.equals(clave)).orElse(false),
+                origen, RADIO_BIOMA, 32, 64);
         if (par == null) {
             return fallo("No se encontr\u00f3 en un radio de " + RADIO_BIOMA + " bloques.");
         }
@@ -207,4 +209,4 @@ public final class LocalizadorService {
     private static Resultado fallo(String mensaje) {
         return new Resultado(false, 0, 0, "", mensaje);
     }
-    }
+            }
